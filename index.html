@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Lost & Found — Case File</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="folder-nav" aria-label="Section navigation">
+  <div class="wrap">
+    <a href="#empathy"><span>01</span>Empathy &amp; Definition</a>
+    <a href="#ideate"><span>02</span>Ideate &amp; Evaluate</a>
+    <a href="#prioritize"><span>03</span>Prioritization</a>
+    <a href="#mvp"><span>04</span>Final MVP</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="case-label">
+      <span><b>Case file:</b> Campus Lost &amp; Found</span>
+      <span><b>Investigator:</b> Chetan Bhargune</span>
+      <span><b>Status:</b> Research closed — build phase open</span>
+      <span><b>Filed:</b> August 2026</span>
+    </div>
+    <h1>Where do <em>lost things</em><br>go on campus?</h1>
+    <p class="hero-lede">Nowhere in particular — that's the problem. This file documents the full investigation into how students lose, search for, and (sometimes) recover their belongings, and the structural blueprint for a system that fixes it.</p>
+
+    <div class="problem-panel">
+      <h3>Problem statement</h3>
+      <p>Students on campus frequently lose or find personal belongings — ID cards, wallets, earphones, water bottles — but there is no centralized, reliable process for reporting, searching, and recovering these items. Students depend on friends, WhatsApp groups, or security personnel, which makes recovery scattered, time-consuming, and uncertain. Most participants in this research had lost an item; only a smaller share ever got it back. The Lost &amp; Found experience needs rebuilding so students can report, locate, and recover belongings efficiently.</p>
+    </div>
+
+    <div class="proto-persona-panel" style="margin-top: 40px; margin-bottom: 40px;">
+      <h3 style="font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; letter-spacing: 0.1em; border-bottom: 1px solid var(--line-dark); padding-bottom: 8px;">Assumed Baseline — Proto Persona</h3>
+      <p style="margin-bottom: 24px; color: var(--ink-soft);">Before gathering field data from interviews and surveys, this baseline proto-persona was mapped out to represent a typical student's hypothetical goals, frustrations, behaviors, and needs on campus.</p>
+      
+      <div class="photo-row">
+        <div class="pin-photo rot-l" style="max-width:380px; margin: 10px;">
+          <img src="images/proto_persona_1.jpeg" alt="Handwritten proto-persona card (page 1) showing Name: Arnav Mehta, Age: 20, Role: College Student, Campus Usage: Daily, Goals, and Frustrations.">
+          <div class="cap">Fig. 1 — Proto persona, field notes (Page 1)</div>
+        </div>
+        <div class="pin-photo rot-r" style="max-width:380px; margin: 10px;">
+          <img src="images/proto_persona_2.jpeg" alt="Handwritten proto-persona card (page 2) showing Frustrations continued, Assumptions/Behaviour, and Needs.">
+          <div class="cap">Fig. 2 — Proto persona, field notes (Page 2)</div>
+        </div>
+      </div>
+
+      <div class="story-grid" style="margin-top: 32px;">
+        <div class="story-card" style="border-top-color: var(--navy);">
+          <div class="num">Profile</div>
+          <h5>Arnav Mehta</h5>
+          <p><b>Age:</b> 20</p>
+          <p><b>Role:</b> College Student</p>
+          <p><b>Campus Usage:</b> Daily</p>
+        </div>
+        <div class="story-card" style="border-top-color: var(--tag-amber);">
+          <div class="num">Goals</div>
+          <h5>Core Objectives</h5>
+          <p>• Recover lost belongings quickly</p>
+          <p>• Know where to report a lost item</p>
+          <p>• Avoid wasting time searching campus</p>
+          <p>• Find a trustworthy recovery method</p>
+        </div>
+        <div class="story-card" style="border-top-color: var(--stamp-red);">
+          <div class="num">Frustrations</div>
+          <h5>Key Pain Points</h5>
+          <p>• Don't know whom to contact when something is lost</p>
+          <p>• No clear lost &amp; found process</p>
+          <p>• Information is scattered across WhatsApp groups</p>
+          <p>• Worried that someone else may take the lost item</p>
+        </div>
+        <div class="story-card" style="border-top-color: var(--tag-green);">
+          <div class="num">Assumptions</div>
+          <h5>Baseline Behaviors</h5>
+          <p>• Usually asks friends when something is lost</p>
+          <p>• May contact security or campus staff</p>
+          <p>• Uses WhatsApp for campus communication</p>
+          <p>• Carries items like ID card, wallet, phone, earphone, and water bottle</p>
+        </div>
+        <div class="story-card" style="border-top-color: var(--navy);">
+          <div class="num">Needs</div>
+          <h5>Expected Features</h5>
+          <p>• A simple way to report items</p>
+          <p>• A place to check found items</p>
+          <p>• Quick updates about reported items</p>
+          <p>• A reliable recovery process</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence-strip">
+      <div class="tag-card"><div class="num">8</div><div class="cap">Students surveyed</div></div>
+      <div class="tag-card"><div class="num">88%</div><div class="cap">Have lost an item on campus</div></div>
+      <div class="tag-card"><div class="num">43%</div><div class="cap">Ever recovered it</div></div>
+      <div class="tag-card"><div class="num">0</div><div class="cap">Centralized systems in use</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- PHASE 1 — EMPATHY & DEFINITION                                -->
+<!-- ============================================================ -->
+<section class="section" id="empathy">
+  <div class="wrap">
+    <div class="phase-tag">Phase 01</div>
+    <div class="section-head">
+      <span class="section-num">§1</span>
+      <h2 class="section-title">Empathy &amp; Definition</h2>
+    </div>
+    <p class="section-sub">Before designing anything, the goal was to understand who loses things on campus, how they currently cope, and exactly where that coping breaks down.</p>
+
+    <h3 class="block-title">Starting assumptions — proto-persona</h3>
+    <p>Going in, the working assumption was simple: a typical user is a regular, on-campus student who occasionally misplaces small, everyday items — and who has no formal channel to report or recover them beyond word of mouth. This shaped the first round of interview questions, which were then tested against real students rather than taken on faith.</p>
+
+    <h3 class="block-title">Research method</h3>
+    <p>A structured survey ran with <strong>8 students</strong> (above the minimum of 3), covering campus frequency, item-loss history, first response when something goes missing, recovery time, and what would make the process easier. The responses replaced assumption with evidence and directly shaped the persona and journey map below.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="big">88%</div><div class="lbl">Lost an item on campus</div></div>
+      <div class="stat-card"><div class="big">43%</div><div class="lbl">Recovery rate, once lost</div></div>
+      <div class="stat-card"><div class="big">50%</div><div class="lbl">Have found someone else's item</div></div>
+      <div class="stat-card"><div class="big">4/8</div><div class="lbl">First move: asked friends</div></div>
+    </div>
+
+    <ul class="quote-list">
+      <li>"No one was there to take the accountability, no one who could help me find my earbuds."</li>
+      <li>"Roaming around and finding it here and there."</li>
+      <li>"A platform where they immediately send photos of the lost item, with continuous notification if something is uploaded."</li>
+    </ul>
+    <p class="muted">Themes across responses: students search physical spaces first (classrooms, cafeteria), fall back to WhatsApp groups or asking friends, and — when nothing turns up — simply give up. Several who never recovered an item described the search as directionless rather than short.</p>
+
+    <h3 class="block-title">User persona</h3>
+    <p>Research converged on one consistent profile. Rather than redraw it digitally, the original field notes are reproduced below as the source artifact.</p>
+    <div class="pin-photo rot-l">
+      <img src="images/persona.jpeg" alt="Handwritten user persona card for Chetan Bhargune: 21-year-old college student, goals include recovering lost belongings quickly and avoiding wasted time searching campus, frustrations include not knowing where to report items and relying on friends and WhatsApp groups, behaviour includes carrying ID cards, earbuds, wallet and umbrella, visiting campus regularly, and asking friends before contacting security.">
+      <div class="cap">Fig. 3 — User persona, built from interview data</div>
+    </div>
+
+    <h3 class="block-title">Empathy map</h3>
+    <p>Says, thinks, does, feels — mapped directly from what students told us, to keep the emotional texture of the problem in view while building.</p>
+    <div class="pin-photo rot-r">
+      <img src="images/empathy.jpeg" alt="Handwritten empathy map. Says: I asked my friends first, I couldn't find my item, there should be a platform for lost and found. Thinks: maybe someone picked it up, where should I report this, will I ever get it back. Does: searches around campus, asks friends, contacts security or posts on WhatsApp. Feels: frustrated, worried, hopeful when someone responds.">
+      <div class="cap">Fig. 4 — Empathy map (Says / Thinks / Does / Feels)</div>
+    </div>
+
+    <h3 class="block-title">User journey &amp; emotion line</h3>
+    <p>Mapping a specific scenario — a student realizing an item is missing — surfaced where the experience actually breaks down emotionally, not just functionally.</p>
+
+    <div class="photo-row">
+      <div class="pin-photo rot-l" style="max-width:440px;">
+        <img src="images/journey.jpeg" alt="Handwritten user journey map with stages Lose Item, Search, Ask Others, Wait, Recover or Not, mapped against user actions and emotions worried, frustrated, confused, disappointed, relieved or hopeless. Pain points listed: no centralized place to report lost and found items, students depend on friends and WhatsApp groups, finding lost items is time consuming, lack of updates, no clear ownership of the lost and found process.">
+        <div class="cap">Fig. 5 — Original journey map, field notes</div>
+      </div>
+      <div class="pin-photo rot-r" style="max-width:440px;">
+        <img src="images/emotion_line.jpeg" alt="Handwritten emotion line graph mapping the user's emotional state across various stages of the journey: worried, frustrated, confused, hopeful, disappointed (lowest point), relieved, and happy.">
+        <div class="cap">Fig. 6 — Original emotion line, field notes</div>
+      </div>
+    </div>
+
+    <div class="emotion-line-wrap">
+      <h4 class="sub-title">Emotion line — rebuilt for reading at a glance</h4>
+      <div class="emotion-line">
+        <div class="emo-pt">
+          <div class="dot"></div>
+          <div class="stagelbl">Lose Item</div>
+          <div class="lbl">Worried</div>
+        </div>
+        <div class="emo-pt" style="padding-bottom:14px;">
+          <div class="dot"></div>
+          <div class="stagelbl">Search</div>
+          <div class="lbl">Frustrated</div>
+        </div>
+        <div class="emo-pt" style="padding-bottom:30px;">
+          <div class="dot"></div>
+          <div class="stagelbl">Ask Others</div>
+          <div class="lbl">Confused</div>
+        </div>
+        <div class="emo-pt low" style="padding-bottom:58px;">
+          <span class="pin-callout">Lowest dip</span>
+          <div class="dot"></div>
+          <div class="stagelbl">Wait</div>
+          <div class="lbl">Disappointed</div>
+        </div>
+        <div class="emo-pt" style="padding-bottom:10px;">
+          <div class="dot"></div>
+          <div class="stagelbl">Recover (or not)</div>
+          <div class="lbl">Relieved / Hopeless</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="core-pain">
+      <span class="stamp">Core pain point</span>
+      <p><strong>The "Wait" stage is where the experience fails hardest.</strong> Once a student has searched and asked around, there is no system tracking their report — so they wait for updates that never arrive. It isn't the losing that breaks trust; it's the silence afterward, with no visibility into whether anyone even saw the report. This single dip is the reason "Updates / Notifications" and visible "Report Status" exist as core user needs, not nice-to-haves.</p>
+    </div>
+
+    <h3 class="block-title">User stories</h3>
+    <p>Five user stories came out of the persona, empathy map, and journey — each written to solve a specific point of friction identified above.</p>
+
+    <div class="photo-row">
+      <div class="pin-photo rot-l">
+        <img src="images/userstory-report-search.jpeg" alt="Handwritten user stories. Report Lost Item: as a student who has lost a personal belonging I want to report my lost item in one centralized place so that other students and campus staff can help me recover it. Report Found Item: as a student who finds a lost item I want to log its details and photo so the rightful owner can easily identify and claim it. Search and Filter Items: as a user I want to search through reported lost and found items using categories and keywords so I can quickly check if my item has already been found.">
+        <div class="cap">Fig. 7 — User stories 1–3</div>
+      </div>
+      <div class="pin-photo rot-r">
+        <img src="images/userstory-notif-claim.jpeg" alt="Handwritten user stories. Updates and Notifications: as a student I want to receive notifications when an item matching my report is found so that I don't have to check the system repeatedly. Claim Verification: as a campus security officer I want to verify ownership before handing over an item so that lost belongings are returned to the correct person.">
+        <div class="cap">Fig. 8 — User stories 4–5</div>
+      </div>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="num">Story 01</div>
+        <h5>Report Lost Item</h5>
+        <p class="as">As a student who has lost a personal belonging,</p>
+        <p><b>I want</b> to report my lost item in one centralized place</p>
+        <p><b>So that</b> other students and campus staff can help me recover it.</p>
+      </div>
+      <div class="story-card">
+        <div class="num">Story 02</div>
+        <h5>Report Found Item</h5>
+        <p class="as">As a student who finds a lost item,</p>
+        <p><b>I want</b> to log its details and a photo</p>
+        <p><b>So that</b> the rightful owner can easily identify and claim it.</p>
+      </div>
+      <div class="story-card">
+        <div class="num">Story 03</div>
+        <h5>Search &amp; Filter Items</h5>
+        <p class="as">As a user,</p>
+        <p><b>I want</b> to search reported items by category and keyword</p>
+        <p><b>So that</b> I can quickly check if my item has already been found.</p>
+      </div>
+      <div class="story-card">
+        <div class="num">Story 04</div>
+        <h5>Updates &amp; Notifications</h5>
+        <p class="as">As a student,</p>
+        <p><b>I want</b> notifications when an item matching my report is found</p>
+        <p><b>So that</b> I don't have to check the system repeatedly.</p>
+      </div>
+      <div class="story-card">
+        <div class="num">Story 05</div>
+        <h5>Claim Verification</h5>
+        <p class="as">As a campus security officer,</p>
+        <p><b>I want</b> to verify ownership before handing over an item</p>
+        <p><b>So that</b> belongings are returned to the correct person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PHASE 2 — IDEATE & EVALUATE                                   -->
+<!-- ============================================================ -->
+<section class="section" id="ideate">
+  <div class="wrap">
+    <div class="phase-tag">Phase 02</div>
+    <div class="section-head">
+      <span class="section-num">§2</span>
+      <h2 class="section-title">Ideate &amp; Evaluate</h2>
+    </div>
+    <p class="section-sub">The five user stories were broken into a full feature list, then tested against real people twice — once to see how they'd naturally group the ideas (card sort), and once to see if they could actually find them in a structure (tree test).</p>
+
+    <h3 class="block-title">Feature brainstorm — 20 candidates</h3>
+    <div class="chip-bank">
+      <div class="chip"><span class="n">01</span>Report Lost Item</div>
+      <div class="chip"><span class="n">02</span>Report Found Item</div>
+      <div class="chip"><span class="n">03</span>Search Lost &amp; Found Items</div>
+      <div class="chip"><span class="n">04</span>Claim Item</div>
+      <div class="chip"><span class="n">05</span>Upload Item Photo</div>
+      <div class="chip"><span class="n">06</span>Report Status</div>
+      <div class="chip"><span class="n">07</span>Notifications</div>
+      <div class="chip"><span class="n">08</span>Filter by Category</div>
+      <div class="chip"><span class="n">09</span>Filter by Location</div>
+      <div class="chip"><span class="n">10</span>Contact Security</div>
+      <div class="chip"><span class="n">11</span>My Reports</div>
+      <div class="chip"><span class="n">12</span>Help &amp; FAQs</div>
+      <div class="chip"><span class="n">13</span>User Profile</div>
+      <div class="chip"><span class="n">14</span>Feedback &amp; Support</div>
+      <div class="chip"><span class="n">15</span>Search by Keyword</div>
+      <div class="chip"><span class="n">16</span>Mark Item as Returned</div>
+      <div class="chip"><span class="n">17</span>AI Chat Bot</div>
+      <div class="chip"><span class="n">18</span>QR Code Scanning</div>
+      <div class="chip"><span class="n">19</span>Voice Search</div>
+      <div class="chip"><span class="n">20</span>Multi-language Support</div>
+    </div>
+
+    <h3 class="block-title">Card sort — 7 participants, hybrid sort</h3>
+    <p>Participants grouped 11 of the core items into four categories they defined themselves: <strong>Report</strong>, <strong>Search</strong>, <strong>My Activity</strong>, and <strong>Support</strong>. The table below shows where each item landed.</p>
+
+    <table class="data-table">
+      <caption>Card sort placements, n = 7</caption>
+      <thead>
+        <tr><th>Item</th><th>Strongest group</th><th>Agreement</th><th>Read</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Report Lost Item</td><td>Report</td><td class="win">7 / 7</td><td>Unanimous</td></tr>
+        <tr><td>Notifications</td><td>My Activity</td><td class="win">7 / 7</td><td>Unanimous</td></tr>
+        <tr><td>Contact Security</td><td>Support</td><td class="win">5 / 7</td><td>Clear</td></tr>
+        <tr><td>Report Status</td><td>Report</td><td class="win">5 / 7</td><td>Clear</td></tr>
+        <tr><td>Report Found Item</td><td>Report</td><td class="win">5 / 7</td><td>Clear</td></tr>
+        <tr><td>Search Lost &amp; Found</td><td>Search</td><td class="win">5 / 7</td><td>Clear</td></tr>
+        <tr><td>Filter by Location</td><td>Search</td><td class="win">5 / 7</td><td>Clear</td></tr>
+        <tr><td>Claim Item</td><td>My Activity</td><td class="split">4 / 7</td><td>Leaning</td></tr>
+        <tr><td>My Reports</td><td>Report</td><td class="split">4 / 7</td><td>Leaning</td></tr>
+        <tr><td>Filter by Category</td><td>Split: My Activity / Search</td><td class="split">3 / 3</td><td>Genuinely split</td></tr>
+        <tr><td>Upload Item Photo</td><td>Split: My Activity / Report / Support</td><td class="split">3 / 2 / 2</td><td>No consensus</td></tr>
+      </tbody>
+    </table>
+    <p class="muted"><strong>Pattern:</strong> anything that ends an action a student initiates (reporting, finding out status) reads as "Report" or "My Activity." Anything that starts a search reads as "Search." Escalation reads as "Support." <em>Upload Item Photo</em> is the clear outlier — participants couldn't agree whether it's part of reporting, a support tool, or something they'd track later, which becomes important during prioritization.</p>
+
+    <h3 class="block-title">V1 Information Architecture</h3>
+    <p>Built directly from the winning categories above:</p>
+    <div class="ia-tree">
+      <div class="ia-root">Lost &amp; Found — Home</div>
+      <div class="ia-branch">
+        <div class="ia-cat"><span class="ia-cat-label">Report</span></div>
+        <div class="ia-leaf">Report Lost Item</div>
+        <div class="ia-leaf">Report Found Item</div>
+
+        <div class="ia-cat"><span class="ia-cat-label">Search</span></div>
+        <div class="ia-leaf">Search Lost &amp; Found Items</div>
+        <div class="ia-leaf">Filter by Category</div>
+        <div class="ia-leaf">Filter by Location</div>
+
+        <div class="ia-cat"><span class="ia-cat-label">My Activity</span></div>
+        <div class="ia-leaf">My Reports</div>
+        <div class="ia-leaf">Report Status</div>
+        <div class="ia-leaf">Claim Item</div>
+        <div class="ia-leaf">Notifications</div>
+
+        <div class="ia-cat"><span class="ia-cat-label">Support</span></div>
+        <div class="ia-leaf">Contact Security</div>
+        <div class="ia-leaf">Help &amp; FAQs</div>
+      </div>
+    </div>
+
+    <h3 class="block-title">Tree test — 8 participants, 9 tasks</h3>
+    <p>V1 IA was then handed to a fresh set of people with only labels — no visuals — to see if they could actually find each destination.</p>
+
+    <div class="score-grid">
+      <div class="score-card worst">
+        <div class="task-n">Task 1 · Worst score</div>
+        <div class="task-q">"You realize you lost your wallet in the cafeteria — where would you go first?"</div>
+        <div class="bar-track"><div class="bar-fill low" style="width:25%"></div></div>
+        <div class="score-pct">25%</div>
+        <div class="score-flag">3 of 8 went to Search instead</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 2</div>
+        <div class="task-q">"You found someone's ID card outside the library — where first?"</div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        <div class="score-pct">88%</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 3</div>
+        <div class="task-q">"Check if anyone already reported finding your earphones."</div>
+        <div class="bar-track"><div class="bar-fill mid" style="width:63%"></div></div>
+        <div class="score-pct">63%</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 4</div>
+        <div class="task-q">"Check the status of a report you submitted yesterday."</div>
+        <div class="bar-track"><div class="bar-fill mid" style="width:57%"></div></div>
+        <div class="score-pct">57%</div>
+        <div class="score-flag">Split: Report vs. My Activity</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 5</div>
+        <div class="task-q">"Notified your wallet was found — request it back."</div>
+        <div class="bar-track"><div class="bar-fill mid" style="width:63%"></div></div>
+        <div class="score-pct">63%</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 6</div>
+        <div class="task-q">"You don't know how the system works — find instructions."</div>
+        <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        <div class="score-pct">75%</div>
+      </div>
+      <div class="score-card worst">
+        <div class="task-n">Task 7 · Second-worst</div>
+        <div class="task-q">"Search failed — now contact campus authorities directly."</div>
+        <div class="bar-track"><div class="bar-fill low" style="width:50%"></div></div>
+        <div class="score-pct">50%</div>
+        <div class="score-flag">Split: Report vs. Support</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 8</div>
+        <div class="task-q">"See every lost laptop reported in the system."</div>
+        <div class="bar-track"><div class="bar-fill mid" style="width:63%"></div></div>
+        <div class="score-pct">63%</div>
+      </div>
+      <div class="score-card">
+        <div class="task-n">Task 9</div>
+        <div class="task-q">"Search only items found near the sports complex."</div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        <div class="score-pct">88%</div>
+      </div>
+    </div>
+
+    <h3 class="block-title">Where it broke, and how the IA was fixed</h3>
+    <div class="fix-log">
+      <div class="fix-item">
+        <div class="flabel">Task 1 — 25%</div>
+        <div class="fbody"><p><b>Failure:</b> Faced with a fresh loss, most participants reached for <em>Search</em> before <em>Report</em> — they wanted to rule out "maybe someone already found it" first. Forcing a choice between top-level categories didn't match that instinct.</p>
+        <p><b>Fix:</b> The home screen now leads with a single combined "Lost something?" module offering Search and Report side by side, instead of hiding Report Lost Item one level inside a category a stressed user has to correctly guess.</p></div>
+      </div>
+      <div class="fix-item">
+        <div class="flabel">Task 7 — 50%</div>
+        <div class="fbody"><p><b>Failure:</b> After an unsuccessful search, participants split between re-reporting the item and hunting for Support — the system gave no next step at the point of failure.</p>
+        <p><b>Fix:</b> Empty search results now surface a direct "Still can't find it? Contact Security" link inline, instead of relying on students to independently locate the Support category.</p></div>
+      </div>
+      <div class="fix-item">
+        <div class="flabel">Task 4 — 57%</div>
+        <div class="fbody"><p><b>Failure:</b> Status-checking split between Report and My Activity — the category name "My Activity" didn't clearly signal that it held report status.</p>
+        <p><b>Fix:</b> Renamed to <b>"My Reports"</b> and the confirmation screen after any submission now deep-links straight to its status, closing the gap for first-time users.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PHASE 3 — PRIORITIZATION                                      -->
+<!-- ============================================================ -->
+<section class="section" id="prioritize">
+  <div class="wrap">
+    <div class="phase-tag">Phase 03</div>
+    <div class="section-head">
+      <span class="section-num">§3</span>
+      <h2 class="section-title">Prioritization</h2>
+    </div>
+    <p class="section-sub">With a validated structure in place, every feature was sorted into a MoSCoW board — then squeezed down to a strict four-feature MVP.</p>
+
+    <h3 class="block-title">MoSCoW pass — field notes</h3>
+    <div class="pin-photo rot-l" style="max-width:460px;">
+      <img src="images/moscow.jpeg" alt="Handwritten MoSCoW board. Must have: Report Lost Item, Report Found Item, Search Lost and Found, Claim Item, Upload Item Photo, Report Status, Notification. Should have: Filter by Category, Filter by Location, Contact Security, My Report. Could have: Help and FAQs, User Profile, Feedback and Support, Search by Keyboard, Mark Item as Returned.">
+      <div class="cap">Fig. 9 — First MoSCoW pass, before the DFV cut</div>
+    </div>
+
+    <h3 class="block-title">Won't have — explicitly deferred</h3>
+    <p>Five ideas were parked outright as future improvements, kept out of scope so they can't quietly creep into the MVP build.</p>
+    <div class="pin-photo rot-r" style="max-width:420px;">
+      <img src="images/wonthave.jpeg" alt="Handwritten Won't Have list, future improvements: AI chat bot, QR code scanning, voice search, park mode, multi language support.">
+      <div class="cap">Fig. 10 — Won't Have (future improvements)</div>
+    </div>
+
+    <h3 class="block-title">The DFV cut — down to four Must-Haves</h3>
+    <p>The features were scored on Desirability, Feasibility, and Viability, 1–5, to determine their priority for the MVP.</p>
+
+    <div class="pin-photo rot-l" style="max-width:440px;">
+      <img src="images/dfv.jpeg" alt="Handwritten DFV Matrix. Criteria: Desirability, Feasibility, Viability, Total. Search lost & Found scores: 5, 5, 5, Total: 15. Filter by category scores: 4, 5, 4, Total: 13.">
+      <div class="cap">Fig. 11 — Original DFV matrix, field notes</div>
+    </div>
+
+    <div class="dfv-wrap">
+      <table class="dfv-table">
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>Search lost &amp; Found</th>
+            <th>Filter by category</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desirability</td>
+            <td class="winner-cell">5</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Feasibility</td>
+            <td class="winner-cell">5</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>Viability</td>
+            <td class="winner-cell">5</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Total</td>
+            <td class="winner-cell total">15</td>
+            <td class="total">13</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="dfv-verdict">
+        <strong>Verdict — Search lost &amp; Found wins with a perfect score of 15.</strong> This feature is critical for the MVP because students must be able to search for their lost belongings to resolve their core frustration. While "Filter by category" is highly feasible (5) and viable (4) with a total score of 13, "Search lost &amp; Found" is the absolute priority across all three dimensions of Desirability, Feasibility, and Viability.
+      </div>
+    </div>
+
+    <h3 class="block-title">MoSCoW board — final</h3>
+    <div class="moscow-board">
+      <div class="moscow-col must">
+        <div class="head">Must have</div>
+        <ul>
+          <li>Report Lost Item</li>
+          <li>Report Found Item</li>
+          <li>Search Lost &amp; Found Items</li>
+          <li>Claim Item</li>
+        </ul>
+      </div>
+      <div class="moscow-col should">
+        <div class="head">Should have</div>
+        <ul>
+          <li>Upload Item Photo</li>
+          <li>Report Status</li>
+          <li>Notifications</li>
+          <li>Filter by Category</li>
+          <li>Filter by Location</li>
+          <li>Contact Security</li>
+          <li>My Reports</li>
+        </ul>
+      </div>
+      <div class="moscow-col could">
+        <div class="head">Could have</div>
+        <ul>
+          <li>Help &amp; FAQs</li>
+          <li>User Profile</li>
+          <li>Feedback &amp; Support</li>
+          <li>Search by Keyword</li>
+          <li>Mark Item as Returned</li>
+        </ul>
+      </div>
+      <div class="moscow-col wont">
+        <div class="head">Won't have</div>
+        <ul>
+          <li>AI Chat Bot</li>
+          <li>QR Code Scanning</li>
+          <li>Voice Search</li>
+          <li>Park Mode</li>
+          <li>Multi-language Support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FINAL MVP                                                     -->
+<!-- ============================================================ -->
+<section class="section" id="mvp">
+  <div class="wrap">
+    <div class="phase-tag">The build list</div>
+    <div class="section-head">
+      <span class="section-num">§4</span>
+      <h2 class="section-title">Final MVP</h2>
+    </div>
+    <p class="section-sub">Four features, chosen because together they complete exactly one loop: something goes missing, someone finds it, and it gets back to the right person.</p>
+
+    <div class="mvp-final">
+      <div class="mvp-badge">Report Lost Item</div>
+      <div class="mvp-badge">Report Found Item</div>
+      <div class="mvp-badge">Search Lost &amp; Found</div>
+      <div class="mvp-badge">Claim Item</div>
+    </div>
+
+    <p class="muted" style="margin-top:26px;">Original brainstorm output, photographed for the record:</p>
+    <div class="pin-photo" style="max-width:420px;">
+      <img src="images/mvplist.jpeg" alt="Handwritten MVP list, final: Report Lost Item, Report Found Item, Search Lost and Found, Claim Item, Upload Item Photo, Report Status, Notification.">
+      <div class="cap">Fig. 12 — MVP list, first draft</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="stamp navy">Case closed — build phase pending</span>
+    <p>Research conducted via structured survey (n = 8), open card sort (n = 7), and tree test (n = 8) among current college students. Built with HTML &amp; CSS only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
